@@ -2,16 +2,16 @@
 
 """Big Data Computing (BDC) assignment 2. 
 
-By Dennis Scheper (373689)
+By Jamie Scheper (373689)
 
 Usage:
     Start server:
-        python3 assignment2.py -s rnaseqfile.fastq --host <een workstation> --port <een poort> --chunks <een getal>
+        python3 assignment2.py -s rnaseqfile.fastq --host <hostname> --port <port> --chunks <number>
     Start client:
-        python3 assignment2.py -c --host <diezelfde host als voor server> --port <diezelfde poort als voor server> -n <aantal cpus in client computer>
+        python3 assignment2.py -c --host <hostname> --port <port> --chunks <number>
 """
 
-__author__ = "Dennis Scheper"
+__author__ = "Jamie Scheper"
 __status__ = "Production"
 __version__ = "v1.0"
 __date__ = "30/05/2024"
@@ -22,29 +22,30 @@ import time
 import queue
 import multiprocessing as mp
 from multiprocessing.managers import BaseManager
-import argparse as ap
+import argparse
 from phred import PhredScoreCalculator
 
 POISONPILL = "Grim Reaper"
+
 
 def parse_arguments():
     """
     Defines command-line arguments.
     """
-    argparser = ap.ArgumentParser(description="Script voor Opdracht 2 van Big Data Computing; Calculate PHRED scores over the network.")
+    argparser = argparse.ArgumentParser(description="Script for Assignment 2 of Big Data Computing; Calculate PHRED scores over the network.")
     mode = argparser.add_mutually_exclusive_group(required=True)
     mode.add_argument("-s", action="store_true", help="Run the program in Server mode; see extra options needed below")
     mode.add_argument("-c", action="store_true", help="Run the program in Client mode; see extra options needed below")
     server_args = argparser.add_argument_group(title="Arguments when run in server mode")
-    server_args.add_argument("-o", action="store", dest="csvfile", type=ap.FileType('w', encoding='UTF-8'),
-                        required=False, help="CSV file om de output in op te slaan. Default is output naar terminal STDOUT")
-    server_args.add_argument("fastq_files", action="store", type=ap.FileType('r'), nargs='*', help="Minstens 1 Illumina Fastq Format file om te verwerken")
+    server_args.add_argument("-o", action="store", dest="csvfile", type=argparse.FileType('w', encoding='UTF-8'),
+                        required=False, help="CSV file to store the output. Default is output to terminal STDOUT")
+    server_args.add_argument("fastq_files", action="store", type=argparse.FileType('r'), nargs='*', help="At least one Illumina Fastq Format file to process")
     server_args.add_argument("--chunks", action="store", type=int, required=False)
 
     client_args = argparser.add_argument_group(title="Arguments when run in client mode")
     client_args.add_argument("-n", action="store",
                         dest="n", required=False, type=int,
-                        help="Aantal cores om te gebruiken per host.")
+                        help="Amount of cores to use per host.")
     client_args.add_argument("--host", action="store", type=str, help="The hostname where the Server is listening")
     client_args.add_argument("--port", action="store", type=int, help="The port on which the Server is listening")
 

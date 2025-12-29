@@ -1,6 +1,6 @@
 ---
 title: "Numerical instability"
-author: "Dennis Scheper"
+author: "Jamie Scheper"
 date: "`r Sys.Date()`"
 output: pdf_document
 ---

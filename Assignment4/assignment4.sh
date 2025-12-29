@@ -10,7 +10,7 @@
 #SBATCH --mem=5GB
 
 ##
-# Created by Dennis Scheper - d.j.scheper@st.hanze.nl
+# Created by Jamie Scheper - d.j.scheper@st.hanze.nl
 # Usage: 
 #       first time only; chmod +x assignment4.sh
 #       ./assignment4.sh [fastq_file1] [fastq_file2] [fastq_fileN]

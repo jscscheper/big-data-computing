@@ -3,7 +3,7 @@
 """
 Big Data Computing (BDC) assignment 4.
 
-By Dennis Scheper (373689)
+By Jamie Scheper (373689)
 
 FIRST:
     chmod +x deliverable2.sh
@@ -12,7 +12,7 @@ Usage:
     ./deliverable2.sh [inputfiles]
 """
 
-import argparse as ap
+import argparse
 import time
 
 import numpy as np
@@ -24,7 +24,7 @@ def parse_arguments():
     """
     A simple argument parser.
     """
-    parser = ap.ArgumentParser(description="Big data computing assignment 3 by Dennis Scheper")
+    parser = argparse.ArgumentParser(description="Big data computing assignment 4 - Deliverable 2 by Jamie Scheper")
     parser.add_argument("fastq_files", nargs='*', help="At least one Illumina Fastq Format file to process")
     parser.add_argument("-o", dest="csvfile", required=False, help="CSV file to store the output. Default is output to terminal STDOUT")
     return parser.parse_args()

@@ -1,13 +1,13 @@
 """
-Big Data Computing (BDC) assignment 1. 
+Big Data Computing (BDC) Shared Module. 
 
-By Dennis Scheper (373689)
+By Jamie Scheper (373689)
 
 Usage:
-    python3 assignment1.py -n <aantal_cpus> [OPTIONEEL: -o <output csv file>] fastabestand1.fastq [fastabestand2.fastq ... fastabestandN.fastq]
+    Usage via import in other scripts.
 """
 
-__author__ = "Dennis Scheper (373689)"
+__author__ = "Jamie Scheper (373689)"
 __status__ = "Work in progress..."
 __date__ = "17/05/2024"
 __contact__ = "d.j.scheper@st.hanze.nl"

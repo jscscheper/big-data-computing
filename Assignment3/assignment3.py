@@ -3,7 +3,7 @@
 """
 Big Data Computing (BDC) assignment 3. 
 
-By Dennis Scheper (373689)
+By Jamie Scheper (373689)
 
 FIRST:
     chmod +x assignment3.sh
@@ -13,13 +13,13 @@ Usage:
 """
 
 from collections import defaultdict
-import argparse as ap
+import argparse
 import csv
 import ast
 import sys
 import numpy as np
 
-__author__ = "Dennis Scheper (373689)"
+__author__ = "Jamie Scheper (373689)"
 __status__ = "Work in progress..."
 __date__ = "23/06/2024"
 __contact__ = "d.j.scheper@st.hanze.nl"
@@ -28,12 +28,12 @@ def parse_arguments():
     """
     Parses all arguments.
     """
-    parser = ap.ArgumentParser(description="Big data computing assignment 3 by Dennis Scheper")
+    parser = argparse.ArgumentParser(description="Big data computing assignment 3 by Jamie Scheper")
     parser.add_argument("--calculate", action="store_true", required=False,
                         help="Generate chunks.")
     parser.add_argument("--merge", action="store_true", required=False, help="Calculation option.")
-    parser.add_argument("fastq_files", action="store", nargs='*', help="Minstens 1 Illumina Fastq Format file om te verwerken")
-    parser.add_argument("-o", action="store", dest="csvfile", required=False, help="CSV file om de output in op te slaan. Default is output naar terminal STDOUT")
+    parser.add_argument("fastq_files", action="store", nargs='*', help="At least one Illumina Fastq Format file to process")
+    parser.add_argument("-o", action="store", dest="csvfile", required=False, help="CSV file to store the output. Default is output to terminal STDOUT")
     parser.add_argument("-n", type=int, required=False)
     return parser.parse_args()
 

@@ -3,18 +3,18 @@
 """
 Big Data Computing (BDC) assignment 1. 
 
-By Dennis Scheper (373689)
+By Jamie Scheper (373689)
 
 Usage:
-    python3 assignment1.py -n <aantal_cpus> [OPTIONEEL: -o <output csv file>] fastabestand1.fastq [fastabestand2.fastq ... fastabestandN.fastq]
+    python3 assignment1.py -n <num_cpus> [-o <output_csv_file>] fastq_file1 [fastq_file2 ... fastq_fileN]
 """
 
-__author__ = "Dennis Scheper (373689)"
+__author__ = "Jamie Scheper (373689)"
 __status__ = "Work in progress..."
 __date__ = "17/05/2024"
 __contact__ = "d.j.scheper@st.hanze.nl"
 
-import argparse as ap
+import argparse
 import csv
 import multiprocessing as mp
 import os
@@ -31,13 +31,13 @@ def parse_arguments():
         -o: specify name and location of csv output file to be written to
         fastq_files: FastQ files to be processed. User can add multiple at once.
     """
-    argparser = ap.ArgumentParser(description="Script voor Opdracht 1 van Big Data Computing")
+    argparser = argparse.ArgumentParser(description="Script for Assignment 1 of Big Data Computing")
     argparser.add_argument("-n", action="store",
                        dest="n", required=True, type=int,
-                       help="Aantal cores om te gebruiken.")
-    argparser.add_argument("-o", action="store", dest="csvfile", type=ap.FileType('w', encoding='UTF-8'),
-                       required=False, help="CSV file om de output in op te slaan. Default is output naar terminal STDOUT")
-    argparser.add_argument("fastq_files", action="store", type=ap.FileType('r'), nargs='+', help="Minstens 1 Illumina Fastq Format file om te verwerken")
+                       help="Number of cores to use.")
+    argparser.add_argument("-o", action="store", dest="csvfile", type=argparse.FileType('w', encoding='UTF-8'),
+                       required=False, help="CSV file to store the output. Default is output to terminal STDOUT")
+    argparser.add_argument("fastq_files", action="store", type=argparse.FileType('r'), nargs='+', help="At least one Illumina Fastq Format file to process")
     return argparser.parse_args()
 
 
